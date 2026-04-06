@@ -330,6 +330,54 @@
     - signal: GLOBAL
       interrupt: USART4
 
+- name: I2C1
+  address: 0x40005400
+  registers:
+    kind: i2c
+    version: v3
+    block: I2C
+  rcc:
+    bus_clock: PCLK1
+    kernel_clock: PCLK1
+    enable:
+      register: APB1PCENR
+      field: I2C1EN
+    reset:
+      register: APB1PRSTR
+      field: I2C1RST
+  remap:
+    register: PCFR1
+    field: I2C1_RM
+  pins:
+    # 000: SCL/PA10, SDA/PA11 - default
+    - { pin: PA10, signal: SCL, remap: 0 }
+    - { pin: PA11, signal: SDA, remap: 0 }
+    # 001: SCL/PA13, SDA/PA14
+    - { pin: PA13, signal: SCL, remap: 1 }
+    - { pin: PA14, signal: SDA, remap: 1 }
+    # 010: SCL/PC16, SDA/PC17
+    - { pin: PC16, signal: SCL, remap: 2 }
+    - { pin: PC17, signal: SDA, remap: 2 }
+    # 011: SCL/PC19, SDA/PC18
+    - { pin: PC19, signal: SCL, remap: 3 }
+    - { pin: PC18, signal: SDA, remap: 3 }
+    # 1x0: SCL/PC17, SDA/PC16
+    - { pin: PC17, signal: SCL, remap: 4 }
+    - { pin: PC16, signal: SDA, remap: 4 }
+    # 1x1: SCL/PC18, SDA/PC19
+    - { pin: PC18, signal: SCL, remap: 5 }
+    - { pin: PC19, signal: SDA, remap: 5 }
+  dma_channels:
+    - signal: TX
+      channel: DMA1_CH6
+    - signal: RX
+      channel: DMA1_CH7
+  interrupts:
+    - signal: EV
+      interrupt: I2C1_EV
+    - signal: ER
+      interrupt: I2C1_ER
+
 - name: SPI1
   address: 0x40013000
   registers:
